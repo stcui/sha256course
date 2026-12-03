@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How SHA-256 Works — an interactive course</title>
+  <meta name="description" content="Learn SHA-256 by doing: hash your own text, flip bits, step through padding, the message schedule and all 64 rounds of the compression function." />
+  <meta name="theme-color" content="#0b0f17" />
+  <meta property="og:title" content="How SHA-256 Works — an interactive course" />
+  <meta property="og:description" content="Step through every bit of SHA-256 in your browser. No install, no backend." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0f17'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='16' font-weight='700' text-anchor='middle' fill='%236ea8ff'%3E%23%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <noscript><p class="noscript">This course is interactive and needs JavaScript to run.</p></noscript>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="brand" href="#top"><span class="logo">#</span> SHA-256<small data-i18n="brand.sub"></small></a>
+      <nav data-i18n-aria="side.nav"><ol id="toc"></ol></nav>
+      <div class="sideprogress">
+        <label class="langpick"><span data-i18n="lang.label"></span>
+          <select id="lang"></select>
+        </label>
+        <div id="progressbar"><i></i></div>
+        <span id="progresstext"></span>
+        <button id="resetprogress" class="linkbtn" type="button" data-i18n="side.reset"></button>
+      </div>
+    </aside>
+
+    <main id="top">
+      <header class="hero">
+        <p class="eyebrow" data-i18n="hero.eyebrow"></p>
+        <h1 data-i18n="hero.title"></h1>
+        <p class="lead" data-i18n="hero.lead"></p>
+        <ol class="pipeline" data-i18n-aria="pipe.aria">
+          <li><a href="#l2" data-i18n="pipe.1"></a></li>
+          <li><a href="#l3" data-i18n="pipe.2"></a></li>
+          <li><a href="#l5" data-i18n="pipe.3"></a></li>
+          <li><a href="#l6" data-i18n="pipe.4"></a></li>
+          <li><a href="#l7" data-i18n="pipe.5"></a></li>
+          <li class="out"><a href="#l1" data-i18n="pipe.6"></a></li>
+        </ol>
+      </header>
+
+      <div class="messagebar" role="region" data-i18n-aria="msg.aria">
+        <label for="msg" data-i18n="msg.label"></label>
+        <input id="msg" type="text" value="hello world" maxlength="400" autocomplete="off" spellcheck="false" />
+        <span id="bytecount" class="muted small"></span>
+        <div class="digestline">
+          <span class="lbl">SHA-256</span>
+          <code id="digest"></code>
+          <span id="verify" class="badge" hidden></span>
+        </div>
+      </div>
+
+      <!-- ===== Lesson 1 ===== -->
+      <section class="lesson" id="l1">
+        <p class="kicker" data-i18n="lesson.kicker" data-n="1"></p>
+        <h2 data-i18n="l1.title"></h2>
+        <p data-i18n="l1.p1"></p>
+        <p data-i18n="l1.p2"></p>
+        <ul>
+          <li data-i18n="l1.li1"></li>
+          <li data-i18n="l1.li2"></li>
+          <li data-i18n="l1.li3"></li>
+        </ul>
+        <p data-i18n="l1.p3"></p>
+        <div class="widget" data-widget="avalanche"></div>
+        <p class="after" data-i18n="l1.after"></p>
+        <div class="quiz" data-quiz></div>
+      </section>
+
+      <!-- ===== Lesson 2 ===== -->
+      <section class="lesson" id="l2">
+        <p class="kicker" data-i18n="lesson.kicker" data-n="2"></p>
+        <h2 data-i18n="l2.title"></h2>
+        <p data-i18n="l2.p1"></p>
+        <div class="widget" data-widget="bytes"></div>
+        <p class="after" data-i18n="l2.after"></p>
+        <div class="quiz" data-quiz></div>
+      </section>
+
+      <!-- ===== Lesson 3 ===== -->
+      <section class="lesson" id="l3">
+        <p class="kicker" data-i18n="lesson.kicker" data-n="3"></p>
+        <h2 data-i18n="l3.title"></h2>
+        <p data-i18n="l3.p1"></p>
+        <ol>
+          <li data-i18n="l3.li1"></li>
+          <li data-i18n="l3.li2"></li>
+          <li data-i18n="l3.li3"></li>
+        </ol>
+        <p data-i18n="l3.p2"></p>
+        <div class="widget" data-widget="padding"></div>
+        <div class="quiz" data-quiz></div>
+      </section>
+
+      <!-- ===== Lesson 4 ===== -->
+      <section class="lesson" id="l4">
+        <p class="kicker" data-i18n="lesson.kicker" data-n="4"></p>
+        <h2 data-i18n="l4.title"></h2>
+        <p data-i18n="l4.p1"></p>
+        <table class="spec">
+          <tbody>
+            <tr><td><code>Ch(x,y,z)</code></td><td data-i18n="l4.s.ch"></td></tr>
+            <tr><td><code>Maj(x,y,z)</code></td><td data-i18n="l4.s.maj"></td></tr>
+            <tr><td><code>Σ0(x)</code>, <code>Σ1(x)</code></td><td data-i18n="l4.s.S"></td></tr>
+            <tr><td><code>σ0(x)</code>, <code>σ1(x)</code></td><td data-i18n="l4.s.s"></td></tr>
+          </tbody>
+        </table>
+        <p data-i18n="l4.p2"></p>
+        <div class="widget" data-widget="toolkit"></div>
+        <p class="after" data-i18n="l4.after"></p>
+        <div class="quiz" data-quiz></div>
+      </section>
+
+      <!-- ===== Lesson 5 ===== -->
+      <section class="lesson" id="l5">
+        <p class="kicker" data-i18n="lesson.kicker" data-n="5"></p>
+        <h2 data-i18n="l5.title"></h2>
+        <p data-i18n="l5.p1"></p>
+        <p class="formula">W[t] = σ1(W[t−2]) + W[t−7] + σ0(W[t−15]) + W[t−16]  (mod 2³²)  t = 16 … 63</p>
+        <p data-i18n="l5.p2"></p>
+        <div class="widget" data-widget="schedule"></div>
+        <div class="quiz" data-quiz></div>
+      </section>
+
+      <!-- ===== Lesson 6 ===== -->
+      <section class="lesson" id="l6">
+        <p class="kicker" data-i18n="lesson.kicker" data-n="6"></p>
+        <h2 data-i18n="l6.title"></h2>
+        <p data-i18n="l6.p1"></p>
+        <p class="formula">
+          T1 = h + Σ1(e) + Ch(e,f,g) + K[t] + W[t]<br />
+          T2 = Σ0(a) + Maj(a,b,c)<br />
+          h←g, g←f, f←e, e←d + T1, d←c, c←b, b←a, a←T1 + T2
+        </p>
+        <p data-i18n="l6.p2"></p>
+        <div class="widget" data-widget="compression"></div>
+        <div class="quiz" data-quiz></div>
+      </section>
+
+      <!-- ===== Lesson 7 ===== -->
+      <section class="lesson" id="l7">
+        <p class="kicker" data-i18n="lesson.kicker" data-n="7"></p>
+        <h2 data-i18n="l7.title"></h2>
+        <p data-i18n="l7.p1"></p>
+        <div class="widget" data-widget="finalize"></div>
+        <p class="after" data-i18n="l7.after"></p>
+        <div class="quiz" data-quiz></div>
+      </section>
+
+      <!-- ===== Lesson 8 ===== -->
+      <section class="lesson" id="l8">
+        <p class="kicker" data-i18n="lesson.kicker" data-n="8"></p>
+        <h2 data-i18n="l8.title"></h2>
+        <p data-i18n="l8.p1"></p>
+        <div class="widget" data-widget="diffusion"></div>
+        <p class="after" data-i18n="l8.after"></p>
+        <div class="quiz" data-quiz></div>
+      </section>
+
+      <!-- ===== Lesson 9 ===== -->
+      <section class="lesson" id="l9">
+        <p class="kicker" data-i18n="lesson.kicker" data-n="9"></p>
+        <h2 data-i18n="l9.title"></h2>
+        <p data-i18n="l9.p1"></p>
+        <div class="widget" data-widget="mining"></div>
+        <p class="after" data-i18n="l9.after"></p>
+        <div class="quiz" data-quiz></div>
+      </section>
+
+      <!-- ===== Lesson 10 ===== -->
+      <section class="lesson" id="l10">
+        <p class="kicker" data-i18n="lesson.kicker" data-n="10"></p>
+        <h2 data-i18n="l10.title"></h2>
+        <p data-i18n="l10.p1"></p>
+<pre class="code" translate="no"><code>function sha256(message) {
+  let H = INITIAL_STATE;                          // √primes → 8 words
+  for (const block of pad(message)) {             // 512-bit blocks
+    const W = expand(block);                      // 16 → 64 words
+    let [a,b,c,d,e,f,g,h] = H;
+    for (let t = 0; t &lt; 64; t++) {
+      const T1 = h + Σ1(e) + Ch(e,f,g) + K[t] + W[t];
+      const T2 = Σ0(a) + Maj(a,b,c);
+      [h,g,f,e,d,c,b,a] = [g,f,e,d + T1,c,b,a,T1 + T2];
+    }
+    H = H.map((x, i) =&gt; x + [a,b,c,d,e,f,g,h][i]);   // feed-forward
+  }
+  return concat(H);                               // 8 × 32 = 256 bits
+}</code></pre>
+        <h3 data-i18n="l10.h1"></h3>
+        <ul>
+          <li data-i18n="l10.n1"></li>
+          <li data-i18n="l10.n2"></li>
+          <li data-i18n="l10.n3"></li>
+        </ul>
+        <h3 data-i18n="l10.h2"></h3>
+        <ul>
+          <li data-i18n="l10.w1"></li>
+          <li data-i18n="l10.w2"></li>
+          <li data-i18n="l10.w3"></li>
+        </ul>
+        <div class="quiz" data-quiz></div>
+        <div id="congrats" class="congrats" data-i18n="cg.text" hidden></div>
+      </section>
+
+      <footer class="footer">
+        <p data-i18n="footer.text"></p>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
