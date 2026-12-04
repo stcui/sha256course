@@ -14,6 +14,7 @@ export default {
   'side.confirm': 'Clear your quiz progress?',
   'lang.label': 'Language',
   'footer.text': 'Everything runs locally in your browser — no data is sent anywhere. Built as a static site that can be hosted on Cloudflare Pages or Workers.',
+  'footer.source': 'Source on GitHub',
   'noscript': 'This course is interactive and needs JavaScript to run.',
 
   // ---- hero ---------------------------------------------------------------

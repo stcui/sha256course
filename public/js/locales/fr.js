@@ -10,6 +10,7 @@ export default {
   'side.confirm': 'Effacer votre progression aux quiz ?',
   'lang.label': 'Langue',
   'footer.text': 'Tout s’exécute localement dans votre navigateur : aucune donnée n’est envoyée nulle part. Il s’agit d’un site statique pouvant être hébergé sur Cloudflare Pages ou Workers.',
+  'footer.source': 'Code source sur GitHub',
   'noscript': 'Ce cours est interactif et nécessite JavaScript pour fonctionner.',
 
   'hero.eyebrow': 'Un cours interactif',

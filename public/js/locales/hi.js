@@ -10,6 +10,7 @@ export default {
   'side.confirm': 'क्या आप अपनी क्विज़ प्रगति मिटाना चाहते हैं?',
   'lang.label': 'भाषा',
   'footer.text': 'सब कुछ आपके ब्राउज़र में ही चलता है — कोई डेटा कहीं नहीं भेजा जाता। यह एक स्टैटिक साइट है जिसे Cloudflare Pages या Workers पर होस्ट किया जा सकता है।',
+  'footer.source': 'GitHub पर स्रोत कोड',
   'noscript': 'यह कोर्स इंटरैक्टिव है और चलने के लिए JavaScript ज़रूरी है।',
 
   'hero.eyebrow': 'एक इंटरैक्टिव कोर्स',
