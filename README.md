@@ -1,5 +1,7 @@
 # How SHA-256 works — an interactive course
 
+**Live:** [sha256course.stcui.workers.dev](https://sha256course.stcui.workers.dev/)
+
 A zero-dependency, zero-build static site that teaches SHA-256 in ten lessons. Every lesson has a live widget driven
 by a from-scratch implementation (`public/js/sha256.js`) that exposes all intermediate values.
 
